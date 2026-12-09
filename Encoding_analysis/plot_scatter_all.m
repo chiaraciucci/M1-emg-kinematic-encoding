@@ -15,16 +15,16 @@ clear; clc; close all;
 
 %% ============================  Data Paths  ==============================
 
-results_dir = "C:\Users\ciucci.chiara\..\2025December\Encoding_analysis";
+results_dir = paths_config('output');   % where glm_encoding_all_monkeys.m and glm_encoding_chewie_mihili.m save
 
-task_paths.CO = { fullfile(results_dir, "Arthur_CO.mat") };
-task_paths.WM = { fullfile(results_dir, "Greyson.mat") };
-task_paths.FR = { fullfile(results_dir, "Pop.mat"), ...
-                  fullfile(results_dir, "Tot.mat") };
+task_paths.CO = { fullfile(results_dir, "Arthur_CO_encoding.mat") };
+task_paths.WM = { fullfile(results_dir, "Greyson_encoding.mat") };
+task_paths.FR = { fullfile(results_dir, "Pop_encoding.mat"), ...
+                  fullfile(results_dir, "Tot_encoding.mat") };
 
 chewie_mihili_paths = {
-    "C:\Users\ciucci.chiara\..\2025Sept\pR2_all_Mihili_CO.mat", ...
-    "C:\Users\ciucci.chiara\..\2025Sept\pR2_all_Chewie_CO.mat"  ...
+    fullfile(results_dir, "Mihili_encoding.mat"), ...
+    fullfile(results_dir, "Chewie_encoding.mat")  ...
 };
 
 %% ==========================  Visual Settings  ===========================
@@ -45,6 +45,8 @@ min_pl    = -0.015;
 max_pl    = 0.6;
 
 %% ====================  Figure 1: 3×3 Grid  =============================
+% Skipped until glm_encoding_all_monkeys.m has saved the results of all four monkeys.
+if all(cellfun(@isfile, [task_paths.CO, task_paths.WM, task_paths.FR]))
 
 % Row mapping: CO→1 (Arm), WM→2 (Wrist), FR→3 (Hand)
 tasks      = {'CO', 'WM', 'FR'};
@@ -173,8 +175,12 @@ legend(ax_leg, monkey_handles, monkey_entries, ...
 title(ax_leg, 'Monkey', 'FontWeight', 'bold');
 
 saveas(fig1, 'scatter_grid_3x3.pdf');
+else, warning('3x3 grid skipped: run glm_encoding_all_monkeys.m for all four monkeys first.');
+end
 
 %% ================  Figure 2: Chewie & Mihili (CO only)  =================
+% Skipped until glm_encoding_chewie_mihili.m has saved the results of both monkeys.
+if all(cellfun(@isfile, chewie_mihili_paths))
 
 figure('units', 'centimeters', 'Position', [5 5 12 12]);
 ax = axes; hold on;
@@ -213,12 +219,14 @@ legend(ax_leg, leg_h, leg_names, 'Orientation', 'horizontal', 'FontSize', label_
 title(ax_leg, 'Monkey', 'FontWeight', 'bold');
 
 saveas(gcf, 'scatter_chewie_mihili_CO.pdf');
+else, warning('Chewie/Mihili panel skipped: run glm_encoding_chewie_mihili.m for both monkeys first.');
+end
 
 %% ==========================  Local Functions  ===========================
 
 function monkey = identify_monkey(fpath)
 % IDENTIFY_MONKEY  Infer monkey name from file path string.
-    fpath = string(fpath);
+    [~, fpath] = fileparts(string(fpath));   % file name only, so folder names cannot match
     if     contains(fpath, 'Pop',     'IgnoreCase', true), monkey = 'Pop';
     elseif contains(fpath, 'Tot',     'IgnoreCase', true), monkey = 'Tot';
     elseif contains(fpath, 'Arthur',  'IgnoreCase', true), monkey = 'Arthur';

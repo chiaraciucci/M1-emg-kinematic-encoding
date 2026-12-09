@@ -5,17 +5,17 @@
 %  Answers: do the selected 30 always reach ~100%?
 
 clear; clc; close all;
-base   = 'C:\Users\ciucci.chiara\OneDrive - Scuola Superiore Sant''Anna\UNIPI\Master Thesis\Codes\Codes_to_share';
+base   = fileparts(which('paths_config'));   % repository root
 addpath(fullfile(base,'Utils'));
-outdir = 'C:\Users\ciucci.chiara\OneDrive - Scuola Superiore Sant''Anna\UNIPI\Master Thesis\Preliminary Results\2026June\NMF_top30_clean';
+outdir = paths_config('output');
 if ~exist(outdir,'dir'), mkdir(outdir); end
 thr_fr=1; unit_num=30; alpha_sig=0.05;
 
 Mk=struct('name',{},'base',{},'sess',{},'lag',{},'task',{},'fmt',{},'exc',{});
-Mk(1)=mk("Pop","C:\Users\ciucci.chiara\Downloads\Pop",{'20211108','20210814','20211105','20210712'},struct('JA',6,'JV',2,'EMG',0),"freeform","pop",{});
-Mk(2)=mk("Tot","C:\Users\ciucci.chiara\Downloads\Server_data",{'20240117','20240118','20240119'},struct('JA',11,'JV',8,'EMG',3),"freeform","tot",{});
-Mk(3)=mk("Arthur","C:\Users\ciucci.chiara\Downloads\Arthur_proc\CO",{'053','058','068','076'},struct('JA',10,'JV',0,'EMG',0),"reach_co","arthur_co",{});
-Mk(4)=mk("Greyson","C:\Users\ciucci.chiara\Downloads\Greyson",{'20191216','20191217','20191218'},struct('JA',10,'JV',1,'EMG',0),"wrist_co","greyson",{'EMG_1DI','EMG_APB','EMG_FPB'});
+Mk(1)=mk("Pop",paths_config('Pop'),{'20211108','20210814','20211105','20210712'},struct('JA',6,'JV',2,'EMG',0),"freeform","pop",{});
+Mk(2)=mk("Tot",paths_config('Tot'),{'20240117','20240118','20240119'},struct('JA',11,'JV',8,'EMG',3),"freeform","tot",{});
+Mk(3)=mk("Arthur",paths_config('Arthur_CO'),{'053','058','068','076'},struct('JA',10,'JV',0,'EMG',0),"reach_co","arthur_co",{});
+Mk(4)=mk("Greyson",paths_config('Greyson'),{'20191216','20191217','20191218'},struct('JA',10,'JV',1,'EMG',0),"wrist_co","greyson",{'EMG_1DI','EMG_APB','EMG_FPB'});
 
 slots={'Position','Velocity','EMG','Combined'};
 FRp=nan(4,4); Up=nan(4,1); Np=nan(4,1);   % population
@@ -85,7 +85,6 @@ for pnl=1:2
 end
 sgtitle('Fraction significantly encoding: whole population vs top-30 selected (deviance test, FDR<0.05)','FontSize',12);
 saveas(gcf,fullfile(outdir,'R1a_pop_vs_top30.svg'));
-print(gcf,'C:/Users/CIUCCI~1.CHI/AppData/Local/Temp/claude/C--Users-ciucci-chiara-OneDrive---Scuola-Superiore-Sant-Anna-UNIPI-Master-Thesis-Codes-Codes-to-share/943e453f-e7c6-4ce7-8938-f2d190087cf9/scratchpad/r1a_pop_vs_top30_preview.png','-dpng','-r120');
 disp('POP_VS_TOP30_DONE');
 
 %% helpers

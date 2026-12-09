@@ -1,0 +1,28 @@
+# Folders used by the analysis scripts and the figure drivers (MATLAB and Python).
+# The data are not part of this repository. Write each folder after the "=".
+# Relative folders are taken relative to this file. Lines starting with # are comments.
+
+# ---- MATLAB analyses: preprocessed _proc.mat files -------------------------------------
+# <session>_Pop_FR_001-s_proc.mat, sessions 20210712, 20210814, 20211105, 20211108
+Pop =
+# Tot_<session>_FR_001/Tot_<session>_FR_001_proc.mat, sessions 20240117, 20240118, 20240119
+Tot =
+# <session>/arthur_robot<session>_s_proc.mat, sessions 053, 058, 068, 076
+Arthur_CO =
+# <session>/<session>_Greyson_WM_001_s_proc.mat, sessions 20191216, 20191217, 20191218
+Greyson =
+# Chewie_CO_VR_<date>_proc.mat, dates 2016-09-12, 2016-09-14, 2016-09-29, 2016-10-06
+Chewie =
+# Mihili_M1_RT_FF_BL_<date>_001_proc.mat, dates 01282014, 02222014, 02242014
+Mihili =
+# <session>/arthur_robot<session>_s2_reorg_proc.mat, sessions 110-113 (data_recap.m only)
+Arthur_RT =
+
+# ---- Python IRF analyses: <session>_Combined.csv files ---------------------------------
+# Arthur_CO_053, _058, _068, _076; Greyson_20191216, _20191218; Tot_20240117, _18, _19;
+# Pop_20210712, Pop_20211105. If empty, IRF_analysis/direction_reanalysis/data is used.
+IRF_data =
+
+# ---- Results and figures of the MATLAB analyses and of Figure 6a (created if missing) --
+# The other IRF results go to IRF_analysis/direction_reanalysis/results and /figures.
+output = output

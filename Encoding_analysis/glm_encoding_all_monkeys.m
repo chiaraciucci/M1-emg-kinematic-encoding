@@ -1,7 +1,7 @@
 %% GLM Encoding Model — Unified Multi-Monkey Script
 %  Fits Poisson GLM encoding models with cross-validation.
 %
-%  Model inputs depend on the task (see Extended Data Table 3):
+%  Model inputs depend on the task (see Extended Data Table 4):
 %    Freeform grasp (Pop, Tot):
 %      JA (24), JV (24), EMG (all available), JA_PCA (n_emg PCs), JV_PCA (n_emg PCs)
 %      → No EMG channel selection; all channels in the session are used.
@@ -16,11 +16,11 @@
 %  Requirements: Unit_Modulation_Check.m, pseudoR2.m, compute_vaf.m
 %  Output: saves results_all to <monkey>_encoding.mat
 
-clear; clc; close all;
+clearvars -except monkey; clc; close all;   % keeps monkey when set by a figure driver
 
 %% ============================  Configuration  ===========================
 
-monkey = "Arthur_CO";   % OPTIONS: "Pop", "Tot", "Arthur_CO", "Greyson"
+if ~exist('monkey', 'var'), monkey = "Arthur_CO"; end   % OPTIONS: "Pop", "Tot", "Arthur_CO", "Greyson" (set by the figure drivers)
 
 cfg = get_monkey_config(monkey);
 
@@ -141,9 +141,9 @@ end
 
 %% ===========================  Save Results  =============================
 
-%save_file = [char(monkey) '_encoding.mat'];
-%fprintf('\nSaving to %s\n', save_file);
-%save(save_file, 'results_all', 'cfg');
+save_file = fullfile(paths_config('output'), [char(monkey) '_encoding.mat']);   % read by plot_scatter_all.m
+fprintf('\nSaving to %s\n', save_file);
+save(save_file, 'results_all', 'cfg');
 
 %% =====================  Figure: Scatter pR² Comparison  =================
 
@@ -241,28 +241,28 @@ function cfg = get_monkey_config(monkey)
 
     switch monkey
         case "Pop"
-            cfg.base_path = "C:\Users\ciucci.chiara\..\Pop";
+            cfg.base_path = paths_config('Pop');
             cfg.sessions  = {'20211108','20210814','20211105','20210712'};
             cfg.lag_bins  = struct('JA', 6, 'JV', 2, 'EMG', 0);
             cfg.task      = 'freeform';
             cfg.path_fmt  = 'pop';
 
         case "Tot"
-            cfg.base_path = "C:\Users\ciucci.chiara\..\Server_data";
+            cfg.base_path = paths_config('Tot');
             cfg.sessions  = {'20240117','20240118','20240119'};
             cfg.lag_bins  = struct('JA', 11, 'JV', 8, 'EMG', 3);
             cfg.task      = 'freeform';
             cfg.path_fmt  = 'tot';
 
         case "Arthur_CO"
-            cfg.base_path = "C:\Users\ciucci.chiara\..\Arthur_proc\CO";
+            cfg.base_path = paths_config('Arthur_CO');
             cfg.sessions  = {'053','058','068','076'};
             cfg.lag_bins  = struct('JA', 10, 'JV', 0, 'EMG', 0);
             cfg.task      = 'reach_co';
             cfg.path_fmt  = 'arthur_co';
 
         case "Greyson"
-            cfg.base_path = "C:\Users\ciucci.chiara\..\Greyson";
+            cfg.base_path = paths_config('Greyson');
             cfg.sessions  = {'20191216','20191217','20191218'};
             cfg.lag_bins  = struct('JA', 10, 'JV', 1, 'EMG', 0);
             cfg.task      = 'wrist_co';

@@ -146,22 +146,22 @@ function cfg = get_monkey_config(monkey)
     cfg.monkey = monkey; cfg.emg_exclude = {};
     switch monkey
         case "Pop"
-            cfg.base_path = "C:\Users\ciucci.chiara\Downloads\Pop";
+            cfg.base_path = paths_config('Pop');
             cfg.sessions  = {'20211108','20210814','20211105','20210712'};
             cfg.lag_bins  = struct('JA', 6, 'JV', 2, 'EMG', 0);
             cfg.task = 'freeform'; cfg.path_fmt = 'pop';
         case "Tot"
-            cfg.base_path = "C:/Users/ciucci.chiara/Downloads/Server_data/";
+            cfg.base_path = paths_config('Tot');
             cfg.sessions  = {'20240117','20240118','20240119'};
             cfg.lag_bins  = struct('JA', 11, 'JV', 8, 'EMG', 3);
             cfg.task = 'freeform'; cfg.path_fmt = 'tot';
         case "Arthur_CO"
-            cfg.base_path = "C:\Users\ciucci.chiara\Downloads\Arthur_proc\CO";
+            cfg.base_path = paths_config('Arthur_CO');
             cfg.sessions  = {'053','058','068','076'};
             cfg.lag_bins  = struct('JA', 10, 'JV', 0, 'EMG', 0);
             cfg.task = 'reach_co'; cfg.path_fmt = 'arthur_co';
         case "Greyson"
-            cfg.base_path = "C:\Users\ciucci.chiara\Downloads\Greyson";
+            cfg.base_path = paths_config('Greyson');
             cfg.sessions  = {'20191216','20191217','20191218'};
             cfg.lag_bins  = struct('JA', 10, 'JV', 1, 'EMG', 0);
             cfg.task = 'wrist_co'; cfg.path_fmt = 'greyson';

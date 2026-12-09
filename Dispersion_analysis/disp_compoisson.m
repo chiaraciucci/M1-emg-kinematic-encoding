@@ -1,13 +1,13 @@
 % COM-Poisson sensitivity check (constant nu), MATLAB MLE. Inputs reduced to 4 PCs
 % each (fair, fast). Confirms within-neuron winner unchanged vs Poisson. Greyson fix applied.
-base='C:\Users\ciucci.chiara\OneDrive - Scuola Superiore Sant''Anna\UNIPI\Master Thesis\Codes\Codes_to_share';
+base=fileparts(which('paths_config'));   % repository root
 addpath(fullfile(base,'Utils'));
-outdir='C:\Users\ciucci.chiara\OneDrive - Scuola Superiore Sant''Anna\UNIPI\Master Thesis\Preliminary Results\2026June\Dispersion_analysis';
+outdir=paths_config('output');
 thr_fr=1; unit_num=30; binT=1/30; nPC=4;
-M(1)=struct('name','Pop','base','C:\Users\ciucci.chiara\Downloads\Pop','sess',{{'20211108','20210814','20211105','20210712'}},'lag',struct('JA',6,'JV',2,'EMG',0),'task','freeform','fmt','pop','exc',{{}});
-M(2)=struct('name','Tot','base','C:\Users\ciucci.chiara\Downloads\Server_data','sess',{{'20240117','20240118','20240119'}},'lag',struct('JA',11,'JV',8,'EMG',3),'task','freeform','fmt','tot','exc',{{}});
-M(3)=struct('name','Arthur','base','C:\Users\ciucci.chiara\Downloads\Arthur_proc\CO','sess',{{'053','058','068','076'}},'lag',struct('JA',10,'JV',0,'EMG',0),'task','reach_co','fmt','arthur','exc',{{}});
-M(4)=struct('name','Greyson','base','C:\Users\ciucci.chiara\Downloads\Greyson','sess',{{'20191216','20191217','20191218'}},'lag',struct('JA',10,'JV',1,'EMG',0),'task','wrist_co','fmt','greyson','exc',{{'EMG_1DI','EMG_APB','EMG_FPB'}});
+M(1)=struct('name','Pop','base',paths_config('Pop'),'sess',{{'20211108','20210814','20211105','20210712'}},'lag',struct('JA',6,'JV',2,'EMG',0),'task','freeform','fmt','pop','exc',{{}});
+M(2)=struct('name','Tot','base',paths_config('Tot'),'sess',{{'20240117','20240118','20240119'}},'lag',struct('JA',11,'JV',8,'EMG',3),'task','freeform','fmt','tot','exc',{{}});
+M(3)=struct('name','Arthur','base',paths_config('Arthur_CO'),'sess',{{'053','058','068','076'}},'lag',struct('JA',10,'JV',0,'EMG',0),'task','reach_co','fmt','arthur','exc',{{}});
+M(4)=struct('name','Greyson','base',paths_config('Greyson'),'sess',{{'20191216','20191217','20191218'}},'lag',struct('JA',10,'JV',1,'EMG',0),'task','wrist_co','fmt','greyson','exc',{{'EMG_1DI','EMG_APB','EMG_FPB'}});
 diary(fullfile(outdir,'COMPoisson_results.txt'));
 fprintf('COM-Poisson (constant nu) sensitivity | inputs=4 PCs | Greyson fix | %s\n',datestr(now));
 pairs={'vel','pos';'emg','pos';'emg','vel'};

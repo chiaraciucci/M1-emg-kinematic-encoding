@@ -6,11 +6,11 @@
 %  Requirements: Unit_Modulation_Check.m, pseudoR2.m, compute_vaf.m
 %  Output: saves results_all to <monkey>_encoding.mat
 
-clear; clc; close all;
+clearvars -except monkey; clc; close all;   % keeps monkey when set by a figure driver
 
 %% ============================  Configuration  ===========================
 
-monkey = "Chewie";   % OPTIONS: "Chewie", "Mihili"
+if ~exist('monkey', 'var'), monkey = "Chewie"; end   % OPTIONS: "Chewie", "Mihili" (set by the figure drivers)
 
 cfg = get_monkey_config(monkey);
 
@@ -94,7 +94,7 @@ end
 
 %% ===========================  Save Results  =============================
 
-save_file = [char(monkey) '_encoding.mat'];
+save_file = fullfile(paths_config('output'), [char(monkey) '_encoding.mat']);   % read by plot_scatter_all.m
 fprintf('\nSaving to %s\n', save_file);
 save(save_file, 'results_all', 'cfg');
 
@@ -191,13 +191,13 @@ function cfg = get_monkey_config(monkey)
     cfg.monkey = monkey;
     switch monkey
         case "Chewie"
-            cfg.base_path = "C:\Users\..\Chewie";
+            cfg.base_path = paths_config('Chewie');
             cfg.sessions  = {'Chewie_CO_VR_2016-10-06_proc.mat', ...
                              'Chewie_CO_VR_2016-09-12_proc.mat', ...
                              'Chewie_CO_VR_2016-09-14_proc.mat', ...
                              'Chewie_CO_VR_2016-09-29_proc.mat'};
         case "Mihili"
-            cfg.base_path = "C:\Users\ciucci.chiara\..\Mihili_random_walk_task";
+            cfg.base_path = paths_config('Mihili');
             cfg.sessions  = {'Mihili_M1_RT_FF_BL_02242014_001_proc.mat', ...
                              'Mihili_M1_RT_FF_BL_02222014_001_proc.mat', ...
                              'Mihili_M1_RT_FF_BL_01282014_001_proc.mat'};

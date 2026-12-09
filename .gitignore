@@ -1,0 +1,15 @@
+# Data are not part of the repository
+*.mat
+*_Combined.csv
+IRF_analysis/direction_reanalysis/data/
+
+# Results and figures written by the scripts and figure drivers
+output/
+IRF_analysis/direction_reanalysis/results/
+IRF_analysis/direction_reanalysis/figures/
+IRF_analysis/synthetic_dataset.csv
+
+# Python and MATLAB by-products
+__pycache__/
+*.py[cod]
+*.asv

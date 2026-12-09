@@ -7,19 +7,19 @@
 %  Requirements: pseudoR2.m, Unit_Modulation_Check.m (Utils).
 
 clear; clc; close all;
-base   = 'C:\Users\ciucci.chiara\OneDrive - Scuola Superiore Sant''Anna\UNIPI\Master Thesis\Codes\Codes_to_share';
+base   = fileparts(which('paths_config'));   % repository root
 addpath(fullfile(base,'Utils'));
-outdir = 'C:\Users\ciucci.chiara\OneDrive - Scuola Superiore Sant''Anna\UNIPI\Master Thesis\Preliminary Results\2026June\NMF_top30_clean';
+outdir = paths_config('output');
 if ~exist(outdir,'dir'), mkdir(outdir); end
 
 thr_fr=1; unit_num=30; n_folds=4;
 metric = @(y,yhat,mu) pseudoR2(y',yhat',mu);
 
 Mk = struct('name',{},'group',{},'base',{},'sess',{},'lag',{},'task',{},'fmt',{},'exc',{});
-Mk(1)=mk("Pop","FR","C:\Users\ciucci.chiara\Downloads\Pop",{'20211108','20210814','20211105','20210712'},struct('JA',6,'JV',2,'EMG',0),"freeform","pop",{});
-Mk(2)=mk("Tot","FR","C:\Users\ciucci.chiara\Downloads\Server_data",{'20240117','20240118','20240119'},struct('JA',11,'JV',8,'EMG',3),"freeform","tot",{});
-Mk(3)=mk("Arthur","CO","C:\Users\ciucci.chiara\Downloads\Arthur_proc\CO",{'053','058','068','076'},struct('JA',10,'JV',0,'EMG',0),"reach_co","arthur_co",{});
-Mk(4)=mk("Greyson","WM","C:\Users\ciucci.chiara\Downloads\Greyson",{'20191216','20191217','20191218'},struct('JA',10,'JV',1,'EMG',0),"wrist_co","greyson",{'EMG_1DI','EMG_APB','EMG_FPB'});
+Mk(1)=mk("Pop","FR",paths_config('Pop'),{'20211108','20210814','20211105','20210712'},struct('JA',6,'JV',2,'EMG',0),"freeform","pop",{});
+Mk(2)=mk("Tot","FR",paths_config('Tot'),{'20240117','20240118','20240119'},struct('JA',11,'JV',8,'EMG',3),"freeform","tot",{});
+Mk(3)=mk("Arthur","CO",paths_config('Arthur_CO'),{'053','058','068','076'},struct('JA',10,'JV',0,'EMG',0),"reach_co","arthur_co",{});
+Mk(4)=mk("Greyson","WM",paths_config('Greyson'),{'20191216','20191217','20191218'},struct('JA',10,'JV',1,'EMG',0),"wrist_co","greyson",{'EMG_1DI','EMG_APB','EMG_FPB'});
 
 diary(fullfile(outdir,'SingleNeuron_recompute_results.txt'));
 fprintf('Single-neuron encoding (top-30, Poisson pR2) recomputed on current data | %s\n', datestr(now));

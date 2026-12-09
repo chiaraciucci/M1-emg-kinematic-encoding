@@ -7,24 +7,24 @@
 %
 % Requirements: Unit_Modulation_Check.m, pseudoR2.m
 
-clear; clc; close all;
+clearvars -except monkey; clc; close all;   % keeps monkey when set by a figure driver
 
 %% ============================  Settings  ================================
 
-monkey = "Pop";
+if ~exist('monkey', 'var'), monkey = "Pop"; end   % "Pop", "Tot", "Arthur_CO", "Greyson" (set by the figure drivers)
 
 switch monkey
     case "Pop"
-        base_path = "C:\Users\ciucci.chiara\..\Pop";
+        base_path = paths_config('Pop');
         sessions  = {'20211108','20210814','20211105','20210712'};
     case "Tot"
-        base_path = "C:\Users\ciucci.chiara\..\Server_data";
+        base_path = paths_config('Tot');
         sessions  = {'20240117','20240118','20240119'};
     case "Arthur_CO"
-        base_path = "C:\Users\ciucci.chiara\..\Arthur_proc\CO";
+        base_path = paths_config('Arthur_CO');
         sessions  = {'053','058','068','076'};
     case "Greyson"
-        base_path = "C:\Users\ciucci.chiara\..\Greyson";
+        base_path = paths_config('Greyson');
         sessions  = {'20191216','20191217','20191218'};
 end
 
